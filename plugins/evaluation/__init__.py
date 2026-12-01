@@ -76,6 +76,8 @@ class EvaluateModel(foo.Operator):
             eval_fcn = target_view.evaluate_detections
         elif eval_type == "segmentation":
             eval_fcn = target_view.evaluate_segmentations
+        else:
+            raise ValueError("Unsupported evaluation type '%s'" % eval_type)
 
         # @todo can remove version check if we require `fiftyone>=1.6.0`
         if ctx.delegated and Version(foc.VERSION) >= Version("1.6.0"):
@@ -881,6 +883,10 @@ def _parse_classes(ctx, classes):
         pred_field = ctx.params["pred_field"]
         return ctx.dataset.classes[pred_field]
 
+    # A programmatic caller passes the classes themselves
+    if isinstance(classes, (list, tuple)):
+        return list(classes)
+
     return None
 
 
@@ -925,7 +931,22 @@ def _parse_mask_targets(ctx, mask_targets):
         pred_field = ctx.params["pred_field"]
         return ctx.dataset.mask_targets[pred_field]
 
+    # A programmatic caller passes the mask targets themselves. JSON object
+    # keys are strings, so integer pixel values are restored
+    if isinstance(mask_targets, dict):
+        return {_parse_mask_target(k): v for k, v in mask_targets.items()}
+
     return None
+
+
+def _parse_mask_target(key):
+    if isinstance(key, str):
+        try:
+            return int(key)
+        except ValueError:
+            pass
+
+    return key
 
 
 def get_target_view(ctx, inputs):
