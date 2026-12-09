@@ -189,6 +189,11 @@ Want to showcase your own plugin here? See the
         <th>Description</th>
     </tr>
     <tr>
+        <td><b><a href="https://github.com/BattleTaco/clip-failure-search/tree/main/plugins/failure-search">@battletaco/failure-search</a></b></td>
+        <td><kbd>curation</kbd> <kbd>active-learning</kbd> <kbd>embeddings</kbd></td>
+        <td>🔎 Select samples your model gets wrong and find the most similar ones to label next, ranked and tagged. CLIP nearest neighbours with optional text steering, the method that did best in a pre-registered hard-example mining study.</td>
+    </tr>
+    <tr>
         <td><b><a href="https://github.com/mgustineli/video-to-frames-plugin">@mgustineli/video-to-frames</a></b></td>
         <td><kbd>video</kbd> <kbd>utils</kbd></td>
         <td>🎞️ Convert a video dataset into a frames view with a custom frame rate and max size, saved on the same dataset using FiftyOne's native frames view.</td>
