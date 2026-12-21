@@ -721,7 +721,7 @@ Want to showcase your own plugin here? See the
     <tr>
         <td><b><a href="https://github.com/Madave94/multi-annotator-toolkit">@madave94/multi_annotator_toolkit</a></b></td>
         <td><kbd>annotation</kbd></td>
-        <td>🧹 Tackle noisy annotation! Find and analyze annotation issues in datasets with multiple annotators per image.</td>
+        <td>🧹 Measure inter-annotator agreement and run end-to-end multi-annotator projects on FiftyOne: image quality screening, human &amp; model-assisted labeling, and super-annotator review.</td>
     </tr>
     <tr>
         <td><b><a href="https://github.com/AdonaiVera/fiftyone-vlm-efficient">@AdonaiVera/fiftyone-vlm-efficient</a></b></td>
